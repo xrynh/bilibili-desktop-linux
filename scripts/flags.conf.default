@@ -1,0 +1,10 @@
+# Linux Wayland / X11 通用启动参数（默认自适应 Wayland/X11、启用输入法与硬件解码）
+# 每行一个参数，以 # 开头的行会被忽略；若遇到显卡兼容或花屏问题可按需注释对应行
+
+--ozone-platform-hint=auto
+--enable-wayland-ime
+--wayland-text-input-version=3
+--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,WaylandWindowDecorations
+--ignore-gpu-blocklist
+--enable-gpu-rasterization
+--enable-zero-copy
