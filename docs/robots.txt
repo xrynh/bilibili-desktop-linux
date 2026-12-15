@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xrynh.github.io/bilibili-desktop-linux/sitemap.xml
