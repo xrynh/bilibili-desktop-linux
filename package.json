@@ -1,0 +1,21 @@
+{
+  "name": "bilibili-desktop",
+  "productName": "哔哩哔哩",
+  "desktopName": "bilibili-desktop.desktop",
+  "version": "1.0.0",
+  "description": "自研开源透明的 Linux Bilibili 桌面客户端（仿新版 Windows 客户端布局，纯官方网页源，零第三方改包）",
+  "main": "src/main.js",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "check": "node -c src/main.js && node -c src/bili-rules.js && node -c src/shell-preload.js && node -c src/bili-preload.js && node -c src/shell.js && node -c src/mini-preload.js && node -c src/mini.js",
+    "build:deb": "bash scripts/build-deb.sh"
+  },
+  "dependencies": {
+    "electron": "^45.7.0"
+  }
+}

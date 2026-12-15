@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build outputs & release artifacts (.deb / .sha256)
+dist/
+*.deb
+*.deb.sha256
+*.tar.gz
+*.AppImage
+
+# Runtime / OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+.idea/
