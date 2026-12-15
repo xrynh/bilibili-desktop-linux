@@ -1,0 +1,26 @@
+name: 功能建议 / Feature Request
+description: 提出新功能想法或体验改进建议 / Suggest an enhancement or new feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 希望解决的场景或痛点 / Problem or Use Case
+      description: 描述你在使用中遇到的不便，或为什么需要这个功能。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的实现方案 / Proposed Solution
+      description: 描述你希望看到的交互方式或配置项。
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明 / Additional Context
+      description: 可补充参考截图或相关 Linux 桌面环境特性说明。
+    validations:
+      required: false

@@ -1,0 +1,80 @@
+name: Bug 反馈 / Bug Report
+description: 报告客户端运行异常、界面错位、登录或播放问题 / Report a bug or unexpected behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请尽量填写下方环境信息以便快速复现。
+        **隐私提醒**：切勿在日志或截图中暴露个人 Cookie、登录二维码、账号手机号或私密信息。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / Description
+      description: 清晰描述你遇到了什么问题，以及原本期望的行为。
+      placeholder: 例如：在播放页点击稍后再看合集时侧栏未正常刷新...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤 / Steps to Reproduce
+      placeholder: |
+        1. 启动客户端并进入...
+        2. 点击...
+        3. 观察到...
+    validations:
+      required: true
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: 安装方式 / Installation Method
+      options:
+        - ".deb 安装包 (Debian / Ubuntu)"
+        - "AppImage 便携版 (x86_64)"
+        - "源码一键脚本 (scripts/install.sh)"
+        - "自行本地运行 (npm start)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 客户端版本 / App Version
+      placeholder: "例如：v1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Linux 发行版与版本 / Linux Distro & Version
+      placeholder: "例如：Ubuntu 26.04 LTS / Ubuntu 24.04.2 / Debian 12 / Fedora 42 / Arch Linux"
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: 桌面环境与显示协议 / Desktop & Display Protocol
+      options:
+        - "GNOME (Wayland)"
+        - "GNOME (X11)"
+        - "KDE Plasma (Wayland)"
+        - "KDE Plasma (X11)"
+        - "其他 Wayland (Hyprland / Sway / 等)"
+        - "其他 X11"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: 显卡与驱动（如涉及视频播放/黑屏/闪屏）/ GPU & Driver
+      placeholder: "例如：Intel UHD (Mesa) / AMD Radeon / NVIDIA 570"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: 终端日志或无隐私截图 / Logs or Redacted Screenshots
+      description: 可在终端运行 `bilibili-desktop` 贴出报错（请先剔除任何隐私信息）。
+    validations:
+      required: false

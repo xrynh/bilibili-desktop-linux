@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 常见问题与排障指南 / FAQ & Troubleshooting
+    url: https://github.com/xrynh/bilibili-desktop-linux#-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98-faq
+    about: 提交问题前可先查看安装、Wayland、扫码登录与 AppArmor 沙盒常见问题
+  - name: 下载最新版本 / Latest Releases
+    url: https://github.com/xrynh/bilibili-desktop-linux/releases
+    about: 获取最新的 .deb 安装包、x86_64 AppImage 与 SHA-256 校验文件
