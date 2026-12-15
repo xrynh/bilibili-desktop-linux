@@ -13,7 +13,8 @@
   "scripts": {
     "start": "electron .",
     "check": "node -c src/main.js && node -c src/bili-rules.js && node -c src/shell-preload.js && node -c src/bili-preload.js && node -c src/shell.js && node -c src/mini-preload.js && node -c src/mini.js",
-    "build:deb": "bash scripts/build-deb.sh"
+    "build:deb": "bash scripts/build-deb.sh",
+    "build:appimage": "bash scripts/build-appimage.sh"
   },
   "dependencies": {
     "electron": "^45.7.0"
