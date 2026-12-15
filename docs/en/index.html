@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bilibili Desktop for Linux — Open-Source Unofficial Bilibili Client</title>
+  <meta name="description" content="Open-source, transparent Bilibili desktop client for Linux modeled after the Windows desktop layout. Built on official Electron, loading official Bilibili web pages directly with Ubuntu/Debian .deb, x86_64 AppImage, Wayland/X11, HiDPI QR login, pop-out video player, and full sandboxing — no Wine required." />
+  <link rel="canonical" href="https://xrynh.github.io/bilibili-desktop-linux/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://xrynh.github.io/bilibili-desktop-linux/" />
+  <link rel="alternate" hreflang="en" href="https://xrynh.github.io/bilibili-desktop-linux/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://xrynh.github.io/bilibili-desktop-linux/" />
+  <link rel="icon" type="image/png" href="../icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:site_name" content="Bilibili Desktop for Linux" />
+  <meta property="og:title" content="Bilibili Desktop for Linux — Open-Source Unofficial Bilibili Client" />
+  <meta property="og:description" content="Open-source Linux desktop client for Bilibili built on official Electron: Windows-style UI, pop-out video player, Wayland/X11, dark/light themes, Watch Later &amp; collections, and full Chromium sandbox." />
+  <meta property="og:url" content="https://xrynh.github.io/bilibili-desktop-linux/en/" />
+  <meta property="og:image" content="https://xrynh.github.io/bilibili-desktop-linux/screenshots/home-dark.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bilibili Desktop for Linux" />
+  <meta name="twitter:description" content="Open-source Electron desktop client for Bilibili on Ubuntu, Debian, and Linux with Wayland, dark mode, and pop-out video player." />
+  <meta name="twitter:image" content="https://xrynh.github.io/bilibili-desktop-linux/screenshots/home-dark.png" />
+
+  <link rel="stylesheet" href="../style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bilibili Desktop for Linux",
+    "alternateName": ["bilibili-desktop-linux", "Bilibili Linux Client"],
+    "description": "Open-source, auditable Linux desktop client for Bilibili built on official Electron, loading official Bilibili web pages directly with Windows-inspired layout, Wayland/X11, dark/light themes, pop-out video player, Watch Later, collections, and full sandboxing.",
+    "url": "https://xrynh.github.io/bilibili-desktop-linux/en/",
+    "codeRepository": "https://github.com/xrynh/bilibili-desktop-linux",
+    "downloadUrl": "https://github.com/xrynh/bilibili-desktop-linux/releases/latest",
+    "softwareVersion": "1.0.0",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Linux, Ubuntu, Debian",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "screenshot": [
+      "https://xrynh.github.io/bilibili-desktop-linux/screenshots/home-dark.png",
+      "https://xrynh.github.io/bilibili-desktop-linux/screenshots/home-light.png",
+      "https://xrynh.github.io/bilibili-desktop-linux/screenshots/player-intro.png",
+      "https://xrynh.github.io/bilibili-desktop-linux/screenshots/player-comments.png",
+      "https://xrynh.github.io/bilibili-desktop-linux/screenshots/player-watchlater.png"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there a Bilibili desktop client for Linux?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Bilibili Desktop for Linux is an open-source Electron desktop client for Linux modeled after the Windows Bilibili client, supporting Wayland, X11, dark/light themes, pop-out video playback, and danmaku without Wine."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How to install Bilibili on Ubuntu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download bilibili-desktop_1.0.0_amd64.deb from GitHub Releases and run sudo apt install ./bilibili-desktop_1.0.0_amd64.deb. It supports Ubuntu 22.04, 24.04, and 26.04 and automatically sets up the AppArmor userns profile required for Electron's sandbox."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there an open-source alternative to the Windows Bilibili client?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Bilibili Desktop for Linux is MIT-licensed with 100% readable JavaScript source files, zero repackaged proprietary binaries, and full Electron sandboxing and context isolation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it support Wayland, X11, QR login, Watch Later, and hardware decoding?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It auto-detects Wayland and X11 with CJK Wayland IME, optimizes HiDPI QR code alignment on official passport.bilibili.com, supports Watch Later and collection playlists in pop-out player windows, and enables VA-API hardware decoding flags with automatic software fallback."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <img src="../icon.png" alt="Bilibili Desktop Logo" width="30" height="30" />
+        <span>Bilibili Desktop for Linux</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#compare">Comparison</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/xrynh/bilibili-desktop-linux">GitHub</a>
+        <a class="lang-pill" href="../">简体中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: 0;">
+      <div class="container">
+        <img class="hero-logo" src="../icon.png" alt="Bilibili Desktop for Linux icon" width="88" height="88" />
+        <h1>Bilibili Desktop for Linux</h1>
+        <p class="hero-sub">
+          An open-source, transparent Linux desktop client for Bilibili modeled after the modern Windows layout — built on official Electron, loading official Bilibili web pages directly with no Wine, zero proprietary repacking, and full Chromium sandboxing.
+        </p>
+        <div class="meta-pills">
+          <span class="pill">Latest: <strong>v1.0.0</strong></span>
+          <span class="pill">Runtime: <strong>Electron 45.7.0</strong></span>
+          <span class="pill">License: <strong>MIT</strong></span>
+          <span class="pill">Display: <strong>Wayland / X11</strong></span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xrynh/bilibili-desktop-linux/releases/download/v1.0.0/bilibili-desktop_1.0.0_amd64.deb">⬇️ Download .deb (Ubuntu / Debian)</a>
+          <a class="btn" href="https://github.com/xrynh/bilibili-desktop-linux/releases/download/v1.0.0/bilibili-desktop-1.0.0-x86_64.AppImage">📦 Download x86_64 AppImage</a>
+          <a class="btn" href="https://github.com/xrynh/bilibili-desktop-linux">⭐ View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2>Code-Verified Capabilities</h2>
+        <p class="section-lead">100% readable plain-text shell source (only 7 JS files) with a single official runtime dependency: <code>electron</code>.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Windows-Inspired Desktop UI</h3>
+            <p>68px navigation rail, 60px seamless top bar, global search (<code>Ctrl+K</code>), floating refresh button, and automatic removal of redundant web headers.</p>
+          </article>
+          <article class="card">
+            <h3>Pop-Out Player &amp; Compact Mini Mode</h3>
+            <p>Keep browsing feeds, search, dynamics, and history in the main window while videos, anime, live streams, and playlists open in dedicated player windows with <code>640×380</code> always-on-top mode.</p>
+          </article>
+          <article class="card">
+            <h3>Dual-Column Intro, Comments &amp; Playlists</h3>
+            <p>Full-height video on the left with a collapsible Intro/Comments sidebar on the right, pre-hydration layout alignment, and Watch Later / collection support.</p>
+          </article>
+          <article class="card">
+            <h3>Non-Fullscreen Scroll-Wheel Volume</h3>
+            <p>Scroll vertically over the video player area (mouse wheel or Wayland touchpad) to adjust volume in <code>5%</code> steps with a centered frosted HUD.</p>
+          </article>
+          <article class="card">
+            <h3>Native Themes &amp; HiDPI QR Login</h3>
+            <p>Syncs Bilibili's official <code>theme_style</code> cookie without inverting media; keeps <code>passport.bilibili.com</code> on crisp white with whole-pixel QR alignment.</p>
+          </article>
+          <article class="card">
+            <h3>Full Sandbox &amp; Wayland Ready</h3>
+            <p>Enforces <code>contextIsolation</code>, <code>sandbox</code>, and <code>nodeIntegration: false</code>; supports Wayland/X11, IBus/Fcitx5 IME, and Ubuntu 24.04/26.04 AppArmor <code>userns</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <h2>Real Client Screenshots</h2>
+        <p class="section-lead">Homepage and player screenshots were captured from the latest build in an anonymous, logged-out session with zero personal data. Watch Later uses synthetic demo data to show the real dual-column layout.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="../screenshots/home-dark.png" alt="Bilibili Desktop for Linux dark homepage" width="1280" height="800" loading="lazy" />
+            <figcaption><strong>Dark Theme Main Window</strong> — 68px sidebar, 60px top bar, and clean edge-to-edge feed.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/home-light.png" alt="Bilibili Desktop for Linux light homepage" width="1280" height="800" loading="lazy" />
+            <figcaption><strong>Light Theme Main Window</strong> — One-click dark/light toggle synced with Bilibili's official theme cookie.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/player-intro.png" alt="Pop-out player window with collection sidebar" width="1280" height="780" loading="lazy" />
+            <figcaption><strong>Pop-Out Player · Intro &amp; Collection</strong> — Dedicated player chrome with pin/compact controls and collection queue.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../screenshots/player-comments.png" alt="Pop-out player window comments tab" width="1280" height="780" loading="lazy" />
+            <figcaption><strong>Pop-Out Player · Comments</strong> — Scroll comments independently while playback continues uninterrupted.</figcaption>
+          </figure>
+          <figure class="shot wide">
+            <img src="../screenshots/player-watchlater.png" alt="Watch Later dual-column demo layout" width="1280" height="780" loading="lazy" />
+            <figcaption><strong>Watch Later (/list/watchlater) Dual-Column Layout (Demo Data)</strong> — Preserves queue playback alongside Intro/Comments tabs.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <h2>Download &amp; Installation</h2>
+        <p class="section-lead">Every release package ships with a matching <code>SHA-256</code> checksum file.</p>
+        <div class="install-grid">
+          <article class="card">
+            <h3>1. Ubuntu / Debian .deb (Recommended)</h3>
+            <p>Supports Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, Linux Mint, and Pop!_OS with <code>t64</code> library compatibility and automatic AppArmor <code>userns</code> setup.</p>
+            <pre><code>sha256sum -c bilibili-desktop_1.0.0_amd64.deb.sha256
+sudo apt install ./bilibili-desktop_1.0.0_amd64.deb</code></pre>
+          </article>
+          <article class="card">
+            <h3>2. Portable x86_64 AppImage</h3>
+            <p>Works across Fedora, Arch, openSUSE, and other x86_64 distros with Chromium sandboxing kept enabled (Ubuntu 24.04/26.04 users should prefer <code>.deb</code>).</p>
+            <pre><code>sha256sum -c bilibili-desktop-1.0.0-x86_64.AppImage.sha256
+chmod +x bilibili-desktop-1.0.0-x86_64.AppImage
+./bilibili-desktop-1.0.0-x86_64.AppImage</code></pre>
+          </article>
+          <article class="card">
+            <h3>3. Install from Source</h3>
+            <p>Requires <code>Node.js &gt;= 22.12.0</code>; fetches official <code>electron</code> and registers the desktop launcher.</p>
+            <pre><code>git clone https://github.com/xrynh/bilibili-desktop-linux.git
+cd bilibili-desktop-linux
+bash scripts/install.sh</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <h2>Comparison</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Regular Web Browser</th>
+                <th>Bilibili Desktop for Linux</th>
+                <th>Repackaged Official Ports (e.g. msojocs/bilibili-linux)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Approach</strong></td>
+                <td>Standard browser tabs</td>
+                <td>100% open-source Electron shell over official Bilibili web pages</td>
+                <td>Adapts extracted proprietary Windows client resources for Linux</td>
+              </tr>
+              <tr>
+                <td><strong>Requires Wine?</strong></td>
+                <td>No</td>
+                <td><strong>No (Native Linux)</strong></td>
+                <td>No (Native Linux)</td>
+              </tr>
+              <tr>
+                <td><strong>Auditability</strong></td>
+                <td>Browser engine</td>
+                <td><strong>7 readable plain-text JS files, zero closed-source ASAR</strong></td>
+                <td>Relies on upstream proprietary ASAR assets</td>
+              </tr>
+              <tr>
+                <td><strong>Sandboxing</strong></td>
+                <td>Browser sandbox</td>
+                <td><strong>Full Electron sandbox + context isolation + Ubuntu AppArmor profile</strong></td>
+                <td>Depends on packaging</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Is there a Bilibili desktop client for Linux?</h3>
+            <p>Yes. Bilibili Desktop for Linux provides a native, MIT-licensed Electron desktop shell for Linux with Wayland/X11 support, dark/light themes, pop-out video windows, and full danmaku — no Wine required.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How to install Bilibili on Ubuntu?</h3>
+            <p>Download <code>bilibili-desktop_1.0.0_amd64.deb</code> from <a href="https://github.com/xrynh/bilibili-desktop-linux/releases/latest">GitHub Releases</a> and run <code>sudo apt install ./bilibili-desktop_1.0.0_amd64.deb</code>. On Ubuntu 24.04 and 26.04, the installer automatically configures AppArmor <code>userns</code> so Chromium's sandbox works out of the box.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is there an open-source alternative to the Windows Bilibili client?</h3>
+            <p>Yes. All source code is publicly readable under the MIT License without unpacking or modifying proprietary Bilibili binaries, and all traffic connects directly to official <code>*.bilibili.com</code> domains.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does it support Wayland, X11, QR login, Watch Later, and hardware decoding?</h3>
+            <p>Yes. It auto-selects Wayland or X11 with Wayland IME, keeps HiDPI QR login crisp on white background, adapts Watch Later and collections to dual-column pop-out playback, and enables VA-API hardware decode flags configurable in <code>~/.config/bilibili-desktop/flags.conf</code>.</p>
+          </article>
+        </div>
+        <div class="notice">
+          <strong>Unofficial Disclaimer</strong>: This is an independent community open-source project and is not affiliated with Bilibili Inc. All Bilibili trademarks and content belong to their respective owners.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/xrynh/bilibili-desktop-linux">GitHub Repository</a>
+        <a href="https://github.com/xrynh/bilibili-desktop-linux/releases">Releases</a>
+        <a href="https://github.com/xrynh/bilibili-desktop-linux/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/xrynh/bilibili-desktop-linux/blob/main/SECURITY.md">Security Policy</a>
+        <a href="https://github.com/xrynh/bilibili-desktop-linux/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="../">简体中文版</a>
+      </div>
+      <p>Bilibili Desktop for Linux · MIT License · Transparent open-source Linux desktop wrapper.</p>
+    </div>
+  </footer>
+</body>
+</html>
