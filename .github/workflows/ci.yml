@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-security-check:
+    name: Syntax, Sandbox & Privacy Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Check JS syntax
+        run: npm run check
+
+      - name: Check shell script syntax
+        run: |
+          bash -n scripts/install.sh
+          bash -n scripts/uninstall.sh
+          bash -n scripts/build-deb.sh
+          bash -n scripts/build-appimage.sh
+          bash -n scripts/bilibili-desktop-launcher
+
+      - name: Verify security invariants and zero private traces
+        run: |
+          set -euo pipefail
+          grep -q 'contextIsolation: true' src/main.js
+          grep -q 'sandbox: true' src/main.js
+          grep -q 'nodeIntegration: false' src/main.js
+          if grep -E '^[[:space:]]*[^#]*--no-sandbox' scripts/build-appimage.sh scripts/build-deb.sh scripts/bilibili-desktop-launcher; then
+            echo "ERROR: Must not pass --no-sandbox by default." >&2
+            exit 1
+          fi
+          if grep -rn -I -E '/home/|/run/media/|BEGIN [A-Z ]*PRIVATE KEY|ghp_|github_pat_|SESSDATA=' src scripts docs README.md README_EN.md package.json; then
+            echo "ERROR: Potential private path or credential trace detected." >&2
+            exit 1
+          fi
+
+  build-and-verify-packages:
+    name: Build & Verify .deb and AppImage (x86_64)
+    needs: lint-and-security-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install system packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends squashfs-tools dpkg
+
+      - name: Install official Electron runtime
+        run: |
+          npm ci --no-audit --no-fund
+          node node_modules/electron/install.js
+
+      - name: Build and verify .deb package
+        run: |
+          set -euo pipefail
+          npm run build:deb
+          (cd dist && sha256sum -c bilibili-desktop_*.deb.sha256)
+          DEB="$(ls dist/bilibili-desktop_*_amd64.deb)"
+          dpkg-deb --info "$DEB"
+          CONTENTS="$(dpkg-deb --contents "$DEB")"
+          echo "$CONTENTS" | grep -q 'opt/bilibili-desktop/resources/app/src/main.js'
+          if echo "$CONTENTS" | grep -q 'default_app\.asar'; then
+            echo "ERROR: default_app.asar must not be bundled." >&2
+            exit 1
+          fi
+          if echo "$CONTENTS" | awk '$2 != "root/root" {print}' | grep -q .; then
+            echo "ERROR: Non-root file ownership in .deb." >&2
+            exit 1
+          fi
+
+      - name: Build and verify x86_64 AppImage
+        run: |
+          set -euo pipefail
+          npm run build:appimage
+          (cd dist && sha256sum -c bilibili-desktop-*-x86_64.AppImage.sha256)
+          APPIMG="$(ls dist/bilibili-desktop-*-x86_64.AppImage)"
+          WORK="$(mktemp -d)"
+          cp "$APPIMG" "$WORK/test.AppImage"
+          chmod +x "$WORK/test.AppImage"
+          (cd "$WORK" && ./test.AppImage --appimage-extract >/dev/null)
+          test -x "$WORK/squashfs-root/AppRun"
+          bash -n "$WORK/squashfs-root/AppRun"
+          test -x "$WORK/squashfs-root/usr/lib/bilibili-desktop/bilibili-desktop"
+          test ! -e "$WORK/squashfs-root/usr/lib/bilibili-desktop/resources/default_app.asar"
+          if grep -E '^[[:space:]]*[^#]*--no-sandbox' "$WORK/squashfs-root/AppRun"; then
+            echo "ERROR: AppRun must not pass --no-sandbox by default." >&2
+            exit 1
+          fi
+          rm -rf "$WORK"
+
+      - name: Upload verified packages as CI artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-packages-x86_64
+          path: |
+            dist/*.deb
+            dist/*.deb.sha256
+            dist/*.AppImage
+            dist/*.AppImage.sha256
+          retention-days: 7
